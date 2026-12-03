@@ -52,8 +52,6 @@ html {
   inset: 0;
   z-index: -1;
   background: color-mix(in srgb, var(--color-bg) 82%, transparent);
-  /* Safari before 18 only knows the prefixed name. */
-  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   opacity: 0;
   pointer-events: none;

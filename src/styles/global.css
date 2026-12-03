@@ -11,9 +11,12 @@
 }
 
 /* Nothing on the page is meant to scroll sideways. Edge-to-edge pieces sized in vw (like the tech stack marquee)
-   include the scrollbar's width, and at fractional display scaling a sub-pixel overhang can still show a
-   horizontal scrollbar. Clip rather than hidden, so the page never becomes a scroll container and sticky still works. */
+   include the scrollbar's width, and right after the loader goes the page is one scrollbar too wide for a frame,
+   which Chrome at fractional display scaling can leave behind as a horizontal scrollbar. Overflow set on html
+   applies to the browser window, which scrolls the page either way, so hidden and clip do the same here and sticky
+   still works. hidden is the fallback for browsers without clip. */
 html {
+  overflow-x: hidden;
   overflow-x: clip;
 }
 

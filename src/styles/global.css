@@ -10,6 +10,13 @@
   box-sizing: border-box;
 }
 
+/* Nothing on the page is meant to scroll sideways. Edge-to-edge pieces sized in vw (like the tech stack marquee)
+   include the scrollbar's width, and at fractional display scaling a sub-pixel overhang can still show a
+   horizontal scrollbar. Clip rather than hidden, so the page never becomes a scroll container and sticky still works. */
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   min-height: 100vh;

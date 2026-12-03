@@ -41,16 +41,30 @@ html {
   z-index: 50;
   height: var(--header-height);
   border-bottom: 1px solid transparent;
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    backdrop-filter 0.3s ease;
+  transition: border-color 0.3s ease;
+}
+
+/* The frosted backdrop is always there and only fades in, so the browser sets up the blur once at load
+   instead of building it and animating its radius on the first scroll, over a canvas that redraws every frame. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
 }
 
 .site-header[data-scrolled='true'] {
-  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
   border-bottom-color: var(--color-border);
-  backdrop-filter: blur(12px);
+}
+
+.site-header[data-scrolled='true']::before {
+  opacity: 1;
 }
 
 .site-header__inner {
@@ -215,6 +229,7 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .site-header,
+  .site-header::before,
   .site-nav__link,
   .site-nav__link::after,
   .menu-button__bars,

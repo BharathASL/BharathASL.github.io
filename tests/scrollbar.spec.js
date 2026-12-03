@@ -35,6 +35,47 @@ test('no sideways scroll with a visible scrollbar and the 3D loader', async ({ p
   }
 });
 
+// The loader hides the scrollbar but keeps its space, so the page and the pinned work strip are the same width
+// during and after it, with no frame where the strip is still one scrollbar too wide.
+test('the page keeps its width when the loader goes', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'scrollbars', 'Needs the project that shows scrollbars');
+  await page.addInitScript(fakeGpu);
+  // Record the widths of the page and the work section on every frame from the start.
+  await page.addInitScript(() => {
+    window.__widths = [];
+    const sample = () => {
+      const work = document.getElementById('work');
+      if (document.body && work) {
+        window.__widths.push({
+          loading: document.documentElement.classList.contains('is-loading'),
+          body: document.body.getBoundingClientRect().width,
+          work: work.getBoundingClientRect().width,
+        });
+      }
+      if (window.__widths.length < 5000) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+  await page.goto('/');
+  await expect(page.locator('main')).toHaveClass(/is-ready/, { timeout: 30_000 });
+  await expect(page.locator('.loader')).toHaveCount(0, { timeout: 15_000 });
+  await page.waitForTimeout(500);
+
+  const widths = await page.evaluate(() => window.__widths);
+  expect(
+    widths.some((w) => w.loading),
+    'saw frames with the loader up',
+  ).toBe(true);
+  expect(
+    widths.some((w) => !w.loading),
+    'saw frames after the loader',
+  ).toBe(true);
+  const bodyWidths = [...new Set(widths.map((w) => w.body))];
+  expect(bodyWidths, 'page width during and after the loader').toHaveLength(1);
+  const tooWide = widths.filter((w) => w.work > w.body + 0.5);
+  expect(tooWide, 'frames where the work section was wider than the page').toEqual([]);
+});
+
 // The page clips sideways overflow at the root, so even something too wide can never add a horizontal scrollbar.
 test('something too wide does not add a horizontal scrollbar', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'scrollbars', 'Needs the project that shows scrollbars');

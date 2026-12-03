@@ -47,8 +47,8 @@ export default function App() {
 
   useEffect(() => followSystemTheme(), []);
 
-  // The loader locks scrolling, which hides the scrollbar and makes the page wider. Scroll animations measured
-  // then (like the pinned work strip) would stay one scrollbar too wide, so measure again once it has gone.
+  // The loader locks scrolling and keeps the scrollbar's space (Loader.css), so the page should not change width
+  // when it goes. Measure scroll animations (like the pinned work strip) again anyway, in case anything did.
   useEffect(() => {
     if (loaderVisible) return undefined;
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());

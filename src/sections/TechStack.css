@@ -1,6 +1,8 @@
 .stack-section {
   border-top: 1px solid var(--color-border);
   overflow: hidden;
+  /* Lets the marquee size itself to the section, which is the page's width without the scrollbar. */
+  container-type: inline-size;
 }
 
 .stack-section__header {
@@ -14,11 +16,15 @@
   max-width: 22ch;
 }
 
-/* Runs edge to edge, past the container, and fades out at both sides. */
+/* Runs edge to edge, past the container, and fades out at both sides. Sized in cqw, the section's width, rather
+   than vw, which counts the scrollbar and would push it past the page's right edge. The vw lines are the
+   fallback for browsers without container units. */
 .stack-marquee {
   display: flex;
   width: 100vw;
+  width: 100cqw;
   margin: 0 0 var(--space-7) calc(50% - 50vw);
+  margin: 0 0 var(--space-7) calc(50% - 50cqw);
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, var(--color-bg) 10%, var(--color-bg) 90%, transparent);
 }

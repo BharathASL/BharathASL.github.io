@@ -35,7 +35,7 @@ export default defineConfig({
     // A desktop with a visible scrollbar and the 3D scene on, at 4K with 150% scaling.
     {
       name: 'scrollbars',
-      testMatch: 'scrollbar.spec.js',
+      testMatch: ['scrollbar.spec.js', 'marquee.spec.js'],
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 2560, height: 1300 },

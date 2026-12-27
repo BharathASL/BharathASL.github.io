@@ -20,6 +20,21 @@ function ArrowIcon() {
   );
 }
 
+function DownIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+      <path
+        d="M8 3v10M4 9l4 4 4-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function DownloadIcon() {
   return (
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
@@ -57,9 +72,10 @@ export default function Hero({ ready, scene, sceneRef, nextId }) {
           </p>
 
           <div className="hero__actions cluster hero__reveal" style={{ '--i': 8 }}>
-            <a className="button button--primary" href={`mailto:${contact.email}`} data-magnetic>
+            {/* Goes to the Contact section, not a mail link: that does nothing for visitors without a mail app. */}
+            <a className="button button--primary" href="#contact" data-magnetic>
               Get in touch
-              <ArrowIcon />
+              <DownIcon />
             </a>
             {contact.cv ? (
               <a className="button button--ghost" href={contact.cv} download data-magnetic>

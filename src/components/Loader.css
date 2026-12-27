@@ -1,5 +1,8 @@
+/* Locking scroll hides the scrollbar. Keep its space, so the page is the same width during and after the loader,
+   and nothing measured while it is up ends up one scrollbar too wide once it goes. */
 html.is-loading {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 .loader {

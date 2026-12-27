@@ -131,6 +131,33 @@ test('navigation reaches the contact section', async ({ page, browserName }) => 
   await expect(page.locator('#contact-title')).toBeInViewport({ timeout: 20_000 * patience(browserName) });
 });
 
+// With the smooth scroller on, and with reduced motion, which turns it off.
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  test(`Get in touch goes to the contact section by click and keyboard (motion: ${reducedMotion})`, async ({
+    page,
+    browserName,
+  }) => {
+    test.slow(browserName === 'webkit');
+    await page.emulateMedia({ reducedMotion });
+    await openHome(page, 'dark');
+    const button = page.locator('#top').getByRole('link', { name: 'Get in touch' });
+    const title = page.locator('#contact-title');
+    const inView = { timeout: 20_000 * patience(browserName) };
+
+    await button.click();
+    await expect(title).toBeInViewport(inView);
+    // The address works without a mail app too.
+    await expect(page.locator('#contact').getByRole('link', { name: 'bharath.sendhurpandi@gmail.com' })).toBeVisible();
+
+    await page.goto('/');
+    await expect(page.locator('main')).toHaveClass(/is-ready/, { timeout: 30_000 });
+    await expect(title).not.toBeInViewport();
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(title).toBeInViewport(inView);
+  });
+}
+
 for (const path of ['/', '/projects/', '/404.html']) {
   test(`back to top returns to the top of ${path}`, async ({ page, browserName }) => {
     // With the 3D scene on, because its canvas once covered the footer and swallowed the click. That is plain
